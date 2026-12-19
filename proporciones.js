@@ -14,5 +14,6 @@ window.PROPORCIONES = {
  "DTagzzyjKZT": 0.5625,
  "DUA4E8hDCTG": 0.5625,
  "DXR9WXdiMEy": 0.5625,
- "DY4B7cTIt-4": 0.5625
+ "DY4B7cTIt-4": 0.5625,
+ "Yng45XtLzFM": 1.7778
 };

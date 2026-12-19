@@ -57,7 +57,10 @@ function abrir(o) {
   vv.src = `media/${o.id}.mp4`;
   $("strong", visor).textContent = o.t;
   $(".visor-p span").textContent = `${o.q}. ${o.rol}`;
-  $(".visor-p a").href = `https://www.instagram.com/reel/${o.id}/`;
+  const enl = $(".visor-p a");
+  enl.href = o.yt ? `https://www.youtube.com/watch?v=${o.id}` : `https://www.instagram.com/reel/${o.id}/`;
+  enl.lastChild.textContent = o.yt ? "Ver completo en YouTube" : "Ver en Instagram";
+  $("use", enl).setAttribute("href", o.yt ? "#i-yt" : "#i-ig");
   if (!visor.open) visor.showModal();
   vv.play().catch(() => {});
 }
