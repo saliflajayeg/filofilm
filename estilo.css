@@ -50,7 +50,7 @@ svg{fill:currentColor}
 .hero h1{font-size:clamp(58px,10.4vw,190px);line-height:.88;font-weight:850;letter-spacing:-.05em;margin-bottom:clamp(18px,3vh,34px)}
 .hero h1 span{display:block;white-space:nowrap;animation:subir 1s var(--e) both .25s}
 .hero h1 span+span{animation-delay:.37s}
-.hero p{max-width:34ch;font-size:clamp(17px,1.35vw,21px);line-height:1.45;margin-bottom:26px}
+.hero p{max-width:46ch;font-size:clamp(17px,1.35vw,21px);line-height:1.45;margin-bottom:26px}
 .hero p,.hero .acciones{animation:subir 1s var(--e) both .55s}
 @keyframes subir{from{opacity:0;transform:translateY(34px)}}
 
