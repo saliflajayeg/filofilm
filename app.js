@@ -109,13 +109,23 @@ elige(window.TOMAS[innerWidth < 800 ? 1 : 0]);
 alVer(comp, () => { visible = true; corre(); pide(); }, () => { visible = false; src.pause(); }, "120px");
 
 /* Servicios */
-const caja = $(".serv-img"), chips = $(".chips");
+const caja = $(".serv-img"), chips = $(".chips"), fTarifa = $(".f-tarifa");
+const fcfa = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " FCFA";
+const chip = (name, value, ...h) => el("label", {}, el("input", { type: "radio", name, value }), el("span", {}, ...h));
+// Al elegir servicio se ofrecen sus tarifas, si tiene más de una.
+function tarifas(s) {
+  const l = s.tarifas || [];
+  fTarifa.hidden = l.length < 2;
+  $(".chips", fTarifa).replaceChildren(...(l.length < 2 ? [] : l.map(([n, p]) => chip("tarifa", `${n}, ${fcfa(p)}`, n, el("b", { textContent: fcfa(p) })))));
+}
 window.SERVICIOS.forEach((s, i) => {
   const im = el("img", { loading: "lazy", alt: "", src: `img/${s.img}` });
   caja.append(im);
   const a = el("a", { className: "enlace", href: "#pedir", textContent: "Pedir " + s.pide });
-  a.onclick = () => { $(`input[value="${s.t}"]`, chips).checked = true; error("servicio", ""); };
-  const art = el("article", { className: "serv" }, el("img", { loading: "lazy", alt: "", className: "serv-mini", src: `img/${s.img}` }), el("h3", { textContent: s.t }), el("p", { textContent: s.d }), a);
+  a.onclick = () => { $(`input[value="${s.t}"]`, chips).checked = true; tarifas(s); error("servicio", ""); };
+  const art = el("article", { className: "serv" }, el("img", { loading: "lazy", alt: "", className: "serv-mini", src: `img/${s.img}` }), el("h3", { textContent: s.t }), el("p", { textContent: s.d }),
+    s.tarifas ? el("dl", { className: "precios" }, ...s.tarifas.map(([n, p]) => { const [c, m] = fcfa(p).split(" "); return el("div", {}, el("dt", { textContent: n }), el("dd", {}, c, el("small", { textContent: " " + m }))); }))
+      : el("p", { className: "consulta", textContent: "Tarifa a consultar" }), a);
   $(".serv-l").append(art);
   const activa = () => {
     if (art.classList.contains("on")) return;
@@ -125,7 +135,9 @@ window.SERVICIOS.forEach((s, i) => {
   art.onmouseenter = a.onfocus = activa;
   new IntersectionObserver(([e]) => e.isIntersecting && activa(), { rootMargin: "-45% 0px -50%" }).observe(art);
   if (!i) activa();
-  chips.append(el("label", {}, el("input", { type: "radio", name: "servicio", value: s.t }), el("span", { textContent: s.t })));
+  const c = chip("servicio", s.t, s.t);
+  $("input", c).onchange = () => tarifas(s);
+  chips.append(c);
 });
 
 /* Solicitud */
@@ -147,7 +159,8 @@ form.onsubmit = e => {
     error("telefono", d.telefono.replace(/\D/g, "").length >= 6 ? "" : "Escribe un teléfono válido.")
   ];
   if (ok.includes(false)) { [$("input", chips), campos.nombre, campos.telefono][ok.indexOf(false)].focus(); return; }
-  const filas = [["Servicio", d.servicio], ["Nombre", d.nombre], ["Teléfono", d.telefono], ["Fecha aproximada", d.fecha.split("-").reverse().join("/")], ["Lugar", d.lugar], ["Idea", d.idea]];
+  const unica = window.SERVICIOS.find(s => s.t === d.servicio).tarifas;
+  const filas = [["Servicio", d.servicio], ["Tarifa", d.tarifa || (unica && unica.length === 1 ? fcfa(unica[0][1]) : "")], ["Nombre", d.nombre], ["Teléfono", d.telefono], ["Fecha aproximada", d.fecha.split("-").reverse().join("/")], ["Lugar", d.lugar], ["Idea", d.idea]];
   const txt = "Hola, Bigbroh. Quiero pedir un servicio.\n\n" + filas.filter(f => f[1]).map(f => f.join(": ")).join("\n");
   $("pre", listo).textContent = txt;
   const aviso = $(".aviso", listo), acc = $(".acciones", listo);

@@ -76,10 +76,18 @@
 </section>
 
 <section class="servicios" id="servicios">
-  <h2>Servicios</h2>
+  <h2>Servicios y tarifas</h2>
   <div class="serv-g">
     <div class="serv-img" aria-hidden="true"></div>
-    <div class="serv-l"></div>
+    <div>
+      <div class="serv-l"></div>
+      <div class="cond">
+        <h3>Condiciones</h3>
+        <p>Fuera de Malabo se suma un 20 % a la tarifa.</p>
+        <p>En videoclips, el artista cubre los escenarios y los gastos externos.</p>
+        <p>No se entregan archivos brutos.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -97,6 +105,7 @@
     <h2>¿Qué quieres grabar?</h2>
     <form id="form" novalidate>
       <fieldset><legend>Servicio</legend><div class="chips"></div><small class="err" data-e="servicio"></small></fieldset>
+      <fieldset class="f-tarifa" hidden><legend>Tarifa</legend><div class="chips"></div></fieldset>
       <div class="dos">
         <label>Nombre<input name="nombre" autocomplete="name" required><small class="err" data-e="nombre"></small></label>
         <label>Teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required><small class="err" data-e="telefono"></small></label>

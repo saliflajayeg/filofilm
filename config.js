@@ -27,11 +27,17 @@ window.FILOFILM = {
   ]
 };
 
+// Tarifas en FCFA: [nombre, precio]. Sin "tarifas", la web pone "Tarifa a consultar".
 window.SERVICIOS = [
-  { t: "Videoclips", pide: "un videoclip", d: "Dirección, rodaje y edición para que tu canción tenga una imagen a su altura.", img: "De_6r-fMu8Y.jpg" },
-  { t: "Marcas y publicidad", pide: "un vídeo de marca", d: "Anuncios y vídeos para redes de negocios, hoteles, concesionarios y tiendas.", img: "DbAevpasAlF.jpg" },
+  { t: "Videoclips", pide: "un videoclip", d: "Dirección, producción y postproducción para que tu canción tenga una imagen a su altura.", img: "De_6r-fMu8Y.jpg",
+    tarifas: [["Videoclip", 250000]] },
+  { t: "Spots publicitarios", pide: "un spot", d: "Anuncios para negocios, hoteles, concesionarios y tiendas.", img: "DbAevpasAlF.jpg",
+    tarifas: [["Básico", 90000], ["Medio", 170000], ["Premium", 350000]] },
+  { t: "Reels", pide: "un reel", d: "Vídeos verticales para redes, de negocios y de modelos.", img: "DewmKuas3vf.jpg",
+    tarifas: [["Negocios (1 reel)", 90000], ["Modelos", 90000], ["Pack de 3", 150000]] },
+  { t: "Eventos", pide: "un vídeo de evento", d: "Festivales, conciertos y celebraciones, con un vídeo resumen listo para publicar.", img: "DdfnyhsoySq.jpg",
+    tarifas: [["Eventos", 250000], ["Bodas tradicionales", 300000], ["Bodas cristianas", 200000], ["Bautizos y comuniones", 300000]] },
   { t: "Moda y certámenes", pide: "un vídeo de moda", d: "Desfiles, castings y galas, del ensayo a la noche de la corona.", img: "Dd37FdzMZQ5.jpg" },
-  { t: "Eventos", pide: "un vídeo de evento", d: "Festivales, conciertos y celebraciones, con un vídeo resumen listo para publicar.", img: "DdfnyhsoySq.jpg" },
   { t: "Edición y color", pide: "edición o color", d: "¿Ya lo tienes grabado? Monto tu material y le doy el color final.", img: "primerplano.jpg" }
 ];
 
